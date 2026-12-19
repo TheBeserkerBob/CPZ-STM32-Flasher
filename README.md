@@ -37,3 +37,12 @@ Talking to a DFU device normally needs USB permission. The `.deb` installs this 
 ## Build
 
 Built from the CardputerZero Template (LVGL + CMake): `cmake --workflow --preset cp0-cross-package`, then copy the `.deb` from `dist/` to the device.
+
+## Install
+
+Download the latest `.deb` from the [Releases page](https://github.com/TheBeserkerBob/CPZ-STM32-Flasher/releases), copy it to your CardputerZero (for example with `scp`), then:
+
+    sudo apt install ./STM32-Flasher_*_arm64.deb
+    sudo apt install -y dfu-util
+
+Restart the launcher and open **STM32 Flasher**.
