@@ -1,0 +1,2 @@
+/etc/stm32-flasher.conf
+/etc/udev/rules.d/50-stm32-dfu.rules

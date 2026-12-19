@@ -1,0 +1,2 @@
+# STM32 ROM bootloader (DFU mode): allow non-root access for CPZ STM32 Flasher
+SUBSYSTEM=="usb", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="df11", MODE="0666"
