@@ -1,0 +1,35 @@
+{
+  "app_name": "STM32 Flasher",
+  "package_name": "stm32-flasher",
+  "version": "0.1.0",
+  "description": "Flash STM32 firmware from the SD card over USB DFU",
+  "store": {
+    "summary": "Pick a .bin, .hex or .dfu file and flash any STM32 in USB DFU mode.",
+    "description": "Browse firmware files on the SD card, put the STM32 into its built-in USB DFU bootloader (BOOT0), and flash it from the CardputerZero with dfu-util. Works with STM32 F0/F1/F3/F4/F7/H7/L0/L4/G0/G4 and other parts that expose the ST DFU bootloader. Requires dfu-util (the app can install it).",
+    "categories": [
+      "Hardware & IoT",
+      "System Tools"
+    ],
+    "screenshots": [
+      "screenshot/splash.png",
+      "screenshot/guide.png"
+    ],
+    "icon": "assets/images/stm32_256.png",
+    "license": "MIT",
+    "source_repo": "https://github.com/TheBeserkerBob/CPZ-STM32-Flasher",
+    "author": {
+      "github": "TheBeserkerBob",
+      "display_name": "BeserkerBob"
+    },
+    "share_code": "STM3",
+    "permissions": {
+      "camera": false,
+      "microphone": false,
+      "imu": false,
+      "network": false,
+      "additional_hardware": true,
+      "background_service": false,
+      "external_display": false
+    }
+  }
+}
