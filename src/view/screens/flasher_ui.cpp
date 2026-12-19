@@ -208,11 +208,29 @@ void FlasherUi::build() {
     lv_obj_set_style_image_recolor(splash_logo, lv_color_hex(kWhite), 0);
     lv_obj_set_style_image_recolor_opa(splash_logo, LV_OPA_COVER, 0);
     lv_obj_set_pos(splash_logo, 12, 15);
-    lv_obj_t* splash_name = make_label(splash_page_, ui_font(assets_, 30), kGreen, 170, 44, 146);
+    // Branded splash fonts (Fira Sans, shipped in assets/fonts); fall back to the
+    // normal UI font if a file is missing so the splash still shows.
+    auto brand_font = [&](const char* file, int size) -> const lv_font_t* {
+        const lv_font_t* f = assets_.load_font(file, static_cast<uint32_t>(size));
+        return f ? f : ui_font(assets_, size);
+    };
+    lv_obj_t* splash_name = make_label(splash_page_, brand_font("FiraSans-ExtraBoldItalic.ttf", 38), kGreen, 168, 30, 150);
     lv_label_set_text(splash_name, "STM32");
-    lv_obj_t* splash_sub = make_label(splash_page_, ui_font(assets_, 22), kWhite, 170, 84, 146);
+    lv_obj_t* splash_sub = make_label(splash_page_, brand_font("FiraSans-MediumItalic.ttf", 17), kWhite, 172, 80, 146);
+    lv_obj_set_style_text_letter_space(splash_sub, 8, 0);
     lv_label_set_text(splash_sub, "FLASHER");
-    lv_obj_t* splash_by = make_label(splash_page_, font_small, kGrey, 170, 122, 146);
+    for (int i = 0; i < 8; ++i) {
+        lv_obj_t* pin = lv_obj_create(splash_page_);
+        lv_obj_remove_style_all(pin);
+        lv_obj_set_size(pin, 9, 3);
+        lv_obj_set_pos(pin, 172 + i * 17, 108);
+        lv_obj_set_style_bg_color(pin, lv_color_hex(0x1A700A), 0);
+        lv_obj_set_style_bg_opa(pin, LV_OPA_COVER, 0);
+    }
+    const lv_font_t* font_tag = brand_font("FiraSans-Regular.ttf", 10);
+    lv_obj_t* splash_tag = make_label(splash_page_, font_tag, kGrey, 172, 120, 146);
+    lv_label_set_text(splash_tag, "USB DFU for CardputerZero");
+    lv_obj_t* splash_by = make_label(splash_page_, font_tag, kGrey, 172, 134, 146);
     lv_label_set_text(splash_by, "by Berserker Bob");
 
     // ---- Browse page: file list ----
