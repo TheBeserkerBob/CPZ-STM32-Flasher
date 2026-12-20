@@ -71,10 +71,6 @@ else()
     message(STATUS "vendor/dfu-util not found: package will not bundle dfu-util")
 endif()
 
-install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/config/50-stm32-dfu.rules"
-    DESTINATION "/etc/udev/rules.d"
-)
-
 install(FILES "${APP_GENERATED_DIR}/${PROJECT_NAME}.desktop"
     DESTINATION "${CMAKE_INSTALL_DATADIR}/APPLaunch/applications"
 )
@@ -127,14 +123,6 @@ configure_file(
     "${APP_GENERATED_DIR}/conffiles"
     @ONLY
 )
-configure_file(
-    "${CMAKE_CURRENT_LIST_DIR}/templates/postinst"
-    "${APP_GENERATED_DIR}/postinst"
-    COPYONLY
-)
-set(CPACK_DEBIAN_PACKAGE_CONTROL_EXTRA
-    "${APP_GENERATED_DIR}/conffiles"
-    "${APP_GENERATED_DIR}/postinst"
-)
+set(CPACK_DEBIAN_PACKAGE_CONTROL_EXTRA "${APP_GENERATED_DIR}/conffiles")
 
 include(CPack)

@@ -29,7 +29,7 @@ The app looks for `dfu-util` in: the bundled copy (`/usr/share/stm32-flasher/bin
 If it is missing the app offers to install it with `sudo -n apt-get install -y dfu-util` (needs internet and passwordless sudo, or run the app as root).
 To bundle it, add the aarch64 file as `vendor/dfu-util` before building.
 
-Talking to a DFU device normally needs USB permission. The `.deb` installs this udev rule for you (`/etc/udev/rules.d/50-stm32-dfu.rules`), so no root is needed. If you built the app another way, either let it retry as root when it asks (`S`), or add the rule yourself:
+Talking to a DFU device normally needs USB permission. Either let the app retry as root when it asks (`S`), or add a udev rule once (the rule is also in `config/50-stm32-dfu.rules`):
 
     # /etc/udev/rules.d/50-stm32-dfu.rules
     SUBSYSTEM=="usb", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="df11", MODE="0666"
